@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rym Rayane | Architect & Interior Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2d2d2d;
+            --accent: #c41e3a;
+            --accent-hover: #a01830;
+            --text-light: #f5f5f0;
+            --text-muted: #a0a0a0;
+            --bg-warm: #faf9f7;
+            --bg-cream: #f0ede8;
+            --border: #e0ddd8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            background: var(--bg-warm);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 249, 247, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 1rem 4rem;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.5" x="0" y="0" width="100" height="100"/></svg>');
+            background-size: 40px 40px;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            color: var(--text-light);
+            padding: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.2s;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--text-light);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: all 0.6s ease;
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 200px;
+            height: 200px;
+            border: 2px solid var(--accent);
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .about-content .subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .stat p {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--bg-cream);
+            padding: 6rem 4rem;
+        }
+
+        .skills-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.4s ease;
+            z-index: 0;
+        }
+
+        .skill-card:hover::before {
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .skill-card:hover * {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .skill-card h3 {
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 8rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+        }
+
+        .projects-header h2 {
+            font-size: 3rem;
+        }
+
+        .location-tabs {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .project-card.featured {
+            grid-column: span 2;
+        }
+
+        .project-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-overlay p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .project-info {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-info h4 {
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .project-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            background: var(--bg-cream);
+            color: var(--text-muted);
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            padding: 0 2rem 2rem;
+        }
+
+        .project-gallery img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-gallery img:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 8rem 4rem;
+        }
+
+        .experience-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .experience-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .experience-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-light);
+        }
+
+        .experience-header .subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            grid-column: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-date {
+            grid-column: 1;
+            text-align: right;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+        }
+
+        .timeline-content {
+            background: var(--secondary);
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content:hover {
+            transform: translateX(-5px);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .company {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .timeline-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Education */
+        .education {
+            padding: 6rem 4rem;
+            background: var(--bg-cream);
+        }
+
+        .education-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .education-card {
+            display: inline-block;
+            background: white;
+            padding: 3rem 4rem;
+            border: 1px solid var(--border);
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .edu-year {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .edu-degree {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-school {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 8rem 4rem;
+            text-align: center;
+            background: var(--primary);
+            color: var(--text-light);
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact > p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 3rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        .contact-link span:first-child {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .contact-link span:last-child {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            background: var(--secondary);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-card.featured {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about, .projects, .experience, .skills, .education, .contact {
+                padding: 4rem 2rem;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .timeline::before {
+                left: 0;
+            }
+            .timeline-item {
+                grid-template-columns: 1fr;
+                padding-left: 2rem;
+            }
+            .timeline-item:nth-child(even) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-date {
+                grid-column: 1;
+                text-align: left;
+            }
+            .timeline-dot {
+                left: 0;
+            }
+            .contact-links {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">Rym <span>Rayane</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Portfolio 2025</p>
+            <h1>Rym <em>Rayane</em></h1>
+            <p class="hero-description">
+                Accomplished Architect & Interior Designer with extensive experience in leading 
+                design teams through all phases of fit-out projects and interior design across 
+                the UAE and Algeria.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Interior Design">
+        </div>
+        <div class="about-content">
+            <p class="subtitle">About Me</p>
+            <h2>Crafting Spaces<br>That <em>Inspire</em></h2>
+            <p>
+                Hello, my name is <strong>Rym Rayane</strong>. I am an accomplished Architect with extensive 
+                experience in leading and managing design teams through all phases of fit-out projects 
+                and interior design.
+            </p>
+            <p>
+                Adept at overseeing the conception, development, and realization of design concepts while 
+                ensuring quality, functionality, and aesthetic integrity. With a keen eye for detail and 
+                a focus on delivering innovative and sustainable design solutions, I thrive in high-pressure 
+                environments, ensuring projects are completed on time and within budget.
+            </p>
+            <div class="stats">
+                <div class="stat">
+                    <h3>8+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat">
+                    <h3>15+</h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat">
+                    <h3>2</h3>
+                    <p>Countries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="skills-container">
+            <div class="section-header">
+                <p class="subtitle">Expertise</p>
+                <h2>Core Competencies</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="skill-icon">&#9874;</span>
+                    <h3>Architectural<br>Design</h3>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">&#9733;</span>
+                    <h3>Project<br>Management</h3>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">&#9851;</span>
+                    <h3>Sustainable<br>Design</h3>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">&#9742;</span>
+                    <h3>Client<br>Communication</h3>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-icon">&#9733;</span>
+                    <h3>Team<br>Collaboration</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="projects-header">
+            <div>
+                <p class="subtitle" style="font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem;">Portfolio</p>
+                <h2>Selected Projects</h2>
+            </div>
+            <div class="location-tabs">
+                <button class="tab-btn active" onclick="filterProjects('all')">All</button>
+                <button class="tab-btn" onclick="filterProjects('uae')">UAE</button>
+                <button class="tab-btn" onclick="filterProjects('algeria')">Algeria</button>
+            </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+            <!-- UAE Project 1 -->
+            <div class="project-card featured" data-location="uae">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80" alt="The H Hotel Office Tower">
+                    <div class="project-overlay">
+                        <h3>The H Hotel Office Tower</h3>
+                        <p>Commercial Design & Fit-out</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>The H Hotel Office Tower, 1002 Office Tower, SZR</h4>
+                    <h5>Commercial Design & Fit-out</h5>
+                    <span class="project-tag">Dubai, UAE</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img169.jpg" alt="Office interior 1">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img175.jpg" alt="Office interior 2">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img191.jpg" alt="Office interior 3">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img204.jpg" alt="Office interior 4">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img197.jpg" alt="Office interior 5">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img226.jpg" alt="Office interior 6">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img217.jpg" alt="Office interior 7">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img229.jpg" alt="Office interior 8">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img207.jpg" alt="Office interior 9">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img194.jpg" alt="Office interior 10">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img210.jpg" alt="Office interior 11">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img220.jpg" alt="Office interior 12">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img223.jpg" alt="Office interior 13">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img232.jpg" alt="Office interior 14">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img239.jpg" alt="Office interior 15">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img251.jpg" alt="Office interior 16">
+                    <img src="C:\Users\admin\OneDrive\Desktop\rayane portfolio\ilovepdf_images-extracted\img242.jpg" alt="Office interior 17">
+                   
+
+                </div>
+            </div>
+
+            <!-- UAE Project 2 -->
+            <div class="project-card" data-location="uae">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?w=800&q=80" alt="JAFZA Office">
+                    <div class="project-overlay">
+                        <h3>Office M02</h3>
+                        <p>Design & Fit-out</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>JAFZA, Dubai</h4>
+                    <span class="project-tag">Commercial</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" alt="Office space">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80" alt="Meeting room">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80" alt="Workstation">
+                </div>
+            </div>
+
+            <!-- UAE Project 3 -->
+            <div class="project-card" data-location="uae">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&q=80" alt="Burj Al Salem Office">
+                    <div class="project-overlay">
+                        <h3>Office 505</h3>
+                        <p>Interior Design</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Burj Al Salem, SZR</h4>
+                    <span class="project-tag">Dubai, UAE</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=400&q=80" alt="Reception">
+                    <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=400&q=80" alt="Open office">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&q=80" alt="Lounge">
+                </div>
+            </div>
+
+            <!-- UAE Project 4 - Residential -->
+            <div class="project-card featured" data-location="uae">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80" alt="Jumeirah Villa">
+                    <div class="project-overlay">
+                        <h3>Private Residential Villa</h3>
+                        <p>Full Interior Design</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Jumeirah, Dubai</h4>
+                    <span class="project-tag">Residential</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=400&q=80" alt="Living room">
+                    <img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=400&q=80" alt="Kitchen">
+                    <img src="https://images.unsplash.com/photo-1600566752441-9f0e29c0a27e?w=400&q=80" alt="Bedroom">
+                </div>
+            </div>
+
+            <!-- Algeria Project 1 -->
+            <div class="project-card" data-location="algeria">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80" alt="Tizi Ouzou Villa">
+                    <div class="project-overlay">
+                        <h3>Private Villa Renovation</h3>
+                        <p>Residential Design</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Tizi Ouzou, Algeria</h4>
+                    <span class="project-tag">Residential</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1600566752229-250ed79470f8?w=400&q=80" alt="Interior">
+                    <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=400&q=80" alt="Bedroom">
+                    <img src="https://images.unsplash.com/photo-1600585153490-6fb4e5289d40?w=400&q=80" alt="Bathroom">
+                </div>
+            </div>
+
+            <!-- Algeria Project 2 -->
+            <div class="project-card" data-location="algeria">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" alt="Blida Villa">
+                    <div class="project-overlay">
+                        <h3>Private Villa Interior</h3>
+                        <p>Luxury Residential</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Blida, Algeria</h4>
+                    <span class="project-tag">Residential</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?w=400&q=80" alt="Living">
+                    <img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=400&q=80" alt="Dining">
+                    <img src="https://images.unsplash.com/photo-1600566752441-9f0e29c0a27e?w=400&q=80" alt="Detail">
+                </div>
+            </div>
+
+            <!-- Algeria Project 3 -->
+            <div class="project-card" data-location="algeria">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?w=800&q=80" alt="Constantine Apartment">
+                    <div class="project-overlay">
+                        <h3>Private Apartment</h3>
+                        <p>Modern Interior</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Constantine, Algeria</h4>
+                    <span class="project-tag">Residential</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?w=400&q=80" alt="Space">
+                    <img src="https://images.unsplash.com/photo-1600573472551-8d8b5e0b9b0e?w=400&q=80" alt="Room">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=400&q=80" alt="Design">
+                </div>
+            </div>
+
+            <!-- Algeria Project 4 - Restaurant -->
+            <div class="project-card" data-location="algeria">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restaurant">
+                    <div class="project-overlay">
+                        <h3>Restaurant Interior</h3>
+                        <p>Commercial Design</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Constantine, Algeria</h4>
+                    <span class="project-tag">Commercial</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80" alt="Dining area">
+                    <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=400&q=80" alt="Bar">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&q=80" alt="Atmosphere">
+                </div>
+            </div>
+
+            <!-- Algeria Project 5 - School -->
+            <div class="project-card featured" data-location="algeria">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80" alt="School Complex">
+                    <div class="project-overlay">
+                        <h3>School Complex</h3>
+                        <p>Primary, High School & Canteen</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Algiers, Algeria</h4>
+                    <span class="project-tag">Educational</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=80" alt="Exterior">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80" alt="Classroom">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&q=80" alt="Interior">
+                </div>
+            </div>
+
+            <!-- Algeria Project 6 - Sports Court -->
+            <div class="project-card" data-location="algeria">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Sports Court">
+                    <div class="project-overlay">
+                        <h3>Closed Sports Court</h3>
+                        <p>Jolie Vu Kuba</p>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h4>Algiers, Algeria</h4>
+                    <span class="project-tag">Sports Facility</span>
+                </div>
+                <div class="project-gallery">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&q=80" alt="Court">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80" alt="Architecture">
+                    <img src="https://images.unsplash.com/photo-1519861531473-9200263931a2?w=400&q=80" alt="Detail">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="experience-container">
+            <div class="experience-header">
+                <p class="subtitle">Career Path</p>
+                <h2>Professional Experience</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Design Project Manager</h3>
+                        <p class="company">Huntsman for Decoration Design and Fit Out LLC</p>
+                        <p>Conduct site visits and inspections to oversee fit-out progress and ensure compliance with design specifications. Collaborate with clients, engineers, and contractors to resolve design issues and integrate solutions.</p>
+                    </div>
+                    <div class="timeline-date">Dubai, UAE<br>Present</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Senior Architect</h3>
+                        <p class="company">Land Agency</p>
+                        <p>Supervised construction and administration of projects with costs exceeding 10 million euro. Managed project lifecycle, from estimating and bidding to project close-out. Calculated projected cost and timelines for regulatory compliance.</p>
+                    </div>
+                    <div class="timeline-date">Algiers, Algeria</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Senior Architect</h3>
+                        <p class="company">High-Architecture Consultancy Office</p>
+                        <p>Coordinated project team in development of preliminary and final design documents. Consulted with technical specialists across multiple disciplines for cohesive architecture. Completed projects within tight deadlines to client specifications.</p>
+                    </div>
+                    <div class="timeline-date">Algiers, Algeria</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Architect / Interior Designer</h3>
+                        <p class="company">Amiralo and Amiralo Design and Fit Out Company</p>
+                        <p>Assisted senior architects in the design and development of architectural projects. Prepared and reviewed construction documents, including drawings, specifications, and contracts. Coordinated with consultants and stakeholders.</p>
+                    </div>
+                    <div class="timeline-date">Constantine, Algeria</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section class="education" id="education">
+        <div class="education-container">
+            <div class="section-header">
+                <p class="subtitle">Academic Background</p>
+                <h2>Education</h2>
+            </div>
+            <div class="education-card">
+                <p class="edu-year">2012 — 2017</p>
+                <h3 class="edu-degree">Master of Architecture and Architectural Sustainability</h3>
+                <p class="edu-school">Larbi Ben M'Hidi University, Oum El Bouaghi, Algeria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <p class="subtitle" style="font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem;">Let's Connect</p>
+        <h2>Get in Touch</h2>
+        <p>Interested in collaborating or discussing a project? I'd love to hear from you.</p>
+        
+        <div class="contact-links">
+            <a href="mailto:rymrayaneal@gmail.com" class="contact-link">
+                <span>Email</span>
+                <span>rymrayaneal@gmail.com</span>
+            </a>
+            <a href="tel:+971523400133" class="contact-link">
+                <span>Phone</span>
+                <span>+971 52 340 0133</span>
+            </a>
+        </div>
+
+        <div class="social-links">
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="Instagram">ig</a>
+            <a href="#" title="Behance">Be</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Rym Rayane. All rights reserved. Designed with passion.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Project filtering
+        function filterProjects(location) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (location === 'all' || card.dataset.location === location) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .timeline-item, .skill-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
